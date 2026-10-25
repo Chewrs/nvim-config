@@ -1,5 +1,9 @@
 vim.g.mapleader = " "
 
+-- fix +q4D73
+vim.g.termfeatures = vim.g.termfeatures or {}
+vim.g.termfeatures = { osc52 = false }
+
 -- Install lazy.nvim automatically if it is missing
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
