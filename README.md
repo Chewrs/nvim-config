@@ -31,6 +31,7 @@ nvim
 * ripgrep
 * basedpyright
 * Python
+* Node (v26.14.0)
 
 ## 📦 Plugins
 
