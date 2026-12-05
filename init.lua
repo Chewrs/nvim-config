@@ -78,8 +78,8 @@ require("lazy").setup({
 		end,
 	},
 	{
-  		"Exafunction/windsurf.vim",
-  		event = "BufEnter",
+		"github/copilot.vim",
+		event = "InsertEnter",
 	},
 })
 -- Syntax 
