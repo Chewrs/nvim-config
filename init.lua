@@ -1,9 +1,17 @@
 vim.g.mapleader = " "
 
--- fix +q4D73
-vim.g.termfeatures = vim.g.termfeatures or {}
-vim.g.termfeatures = { osc52 = false }
+-- Disable automatic OSC 52 capability detection
+local termfeatures = vim.g.termfeatures or {}
+termfeatures.osc52 = false
+vim.g.termfeatures = termfeatures
 
+-- Use OSC 52 clipboard provider over SSH
+if vim.env.SSH_TTY or vim.env.SSH_CONNECTION then
+    vim.g.clipboard = "osc52"
+end
+
+-- Synchronize Neovim with the system clipboard
+vim.opt.clipboard = "unnamedplus"
 -- Install lazy.nvim automatically if it is missing
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
