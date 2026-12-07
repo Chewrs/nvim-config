@@ -2,60 +2,56 @@
 
 A lightweight, keyboard-driven Neovim setup built for daily programming.
 
-The goal of this configuration is to stay minimal while providing the essential features of a modern IDE: project navigation, fuzzy finding, LSP support, diagnostics, and terminal integration.
-
+The goal of this configuration is to stay minimal while providing essential features of a modern editor: project navigation, fuzzy finding, syntax highlighting, AI code completion, and terminal integration.
 
 ## ✨ Features
-* 🚀 Fast startup with **lazy.nvim**
-* 🌳 File explorer with **nvim-tree**
-* 📑 Buffer tabs with **bufferline**
-* 🔍 Fast file search with **fzf**
-* 🔎 Project-wide text search with **ripgrep**
-* 🐍 Python LSP powered by **basedpyright**
-* 🖥️ Integrated terminal workflow
-* ↩️ Persistent undo history
-* ⌨️ Keyboard-first navigation
+
+* ⚡ Lightweight, keyboard-first workflow
+* 🔍 Project navigation and fuzzy search
+* 🎨 Syntax highlighting and AI completion
+* 🌐 SSH clipboard and integrated terminal
+
 
 ## 🚀 Installation
-
-```bash
-git clone https://github.com/Chewrs/nvim-config.git ~/.config/nvim
-nvim
-```
 
 ### 🛠 Requirements
 
 * Neovim 0.12+
 * Git
-* fzf
 * ripgrep
-* basedpyright
-* Python
-* Node (v26.14.0)
+* Tree-sitter CLI 0.26.1+
+* C compiler (GCC or Clang)
+* curl and tar
+* Node.js (for GitHub Copilot; tested with v26.14.0)
+
+```bash
+git clone https://github.com/Chewrs/nvim-config.git ~/.config/nvim
+nvim
+```
+Plugins and language parsers are installed automatically when Neovim starts.
 
 ## 📦 Plugins
 
 | Plugin | Purpose |
 | :--- | :--- |
 | lazy.nvim | Plugin manager |
-| nvim-tree.nvim | File explorer |
+| nvim-tree.lua | File explorer |
 | bufferline.nvim | Buffer tabs |
 | fzf | Fuzzy finder engine |
 | fzf.vim | File and text search commands |
-| mason.nvim | LSP installer and manager |
-| nvim-lspconfig | Language Server Protocol support |
-| codeium | Code completion | 
+| nvim-treesitter | Syntax highlighting |
+| copilot.vim | AI code completion |
 
 ## ⌨️ Keybindings
 
- **Leader Key**
+**Leader Key**
 
 `<leader>` = `Space`
 
 | Key | Action |
 | :--- | :--- |
 | `<leader> + Backtick` | Open workspace |
-| `jk` | Exit insert mode |
+| `jk` | Exit insert or terminal mode |
 | `<leader> + s` | Save file |
 | `<leader> + wq` | Save and quit all |
 | `<leader> + q` | Quit all |
@@ -67,5 +63,40 @@ nvim
 | `<leader> + l` | Next buffer |
 | `<leader> + d` | Delete without yanking |
 | `<leader> + k` | Show diagnostic |
-| `gd` | Go to definition |
-| `K` | Show hover documentation |
+
+## 📝 Note: Platform-Specific Setup
+
+Install the required system dependencies before launching Neovim.
+
+### macOS
+
+```bash
+brew install neovim git ripgrep tree-sitter-cli curl node
+```
+
+### Ubuntu / Debian
+
+```bash
+sudo apt update
+sudo apt install git ripgrep tree-sitter-cli build-essential curl tar gzip ca-certificates
+```
+Install [NVM](https://github.com/nvm-sh/nvm):
+
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.41.0/install.sh | bash
+```
+
+Restart the terminal, then install Node.js:
+
+```bash
+nvm install 26
+```
+
+### GitHub Copilot
+
+Authenticate once inside Neovim:
+
+```vim
+:Copilot setup
+```
+All other plugins and configured language parsers are installed automatically on startup.
