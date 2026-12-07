@@ -64,7 +64,6 @@ Plugins and language parsers are installed automatically when Neovim starts.
 | `<leader> + x` | Close current buffer |
 | `<leader> + t` | Open terminal in new tab |
 | `<leader> + d` | Delete without yanking |
-| `<leader> + k` | Show diagnostic |
 
 ## 📝 Note: Platform-Specific Setup
 
