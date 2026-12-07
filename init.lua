@@ -175,9 +175,6 @@ vim.keymap.set("n", "<leader>q", ":qa<CR>")
 vim.keymap.set("n", "<leader>wq", ":wqa<CR>")
 vim.keymap.set("n", "<leader>s", ":w<CR>")
 
--- Diagnostics
-vim.keymap.set("n", "<leader>k", vim.diagnostic.open_float)
-
 -- Delete without yanking
 vim.keymap.set("n", "<leader>d", '"_d')
 vim.keymap.set("v", "<leader>d", '"_d')
