@@ -12,6 +12,7 @@ end
 
 -- Synchronize Neovim with the system clipboard
 vim.opt.clipboard = "unnamedplus"
+
 -- Install lazy.nvim automatically if it is missing
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
@@ -37,7 +38,7 @@ require("lazy").setup({
 				view = {
 					side = "right",
 					width = 30,
-				},
+			:	},
 			})
 		vim.keymap.set("n", "<leader>'", ":NvimTreeToggle<CR><C-w>p")
 		end,
@@ -154,3 +155,6 @@ vim.keymap.set("n", "<leader>`", function()
 	vim.cmd("wincmd w")
 end)
 
+-- Appearance
+vim.opt.termguicolors = true
+vim.cmd.colorscheme("habamax")
