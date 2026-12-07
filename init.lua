@@ -161,6 +161,10 @@ vim.keymap.set("n", "<leader>'", ":NvimTreeToggle<CR><C-w>p")
 -- Buffer navigation
 vim.keymap.set("n", "<leader>h", ":BufferLineCyclePrev<CR>")
 vim.keymap.set("n", "<leader>l", ":BufferLineCycleNext<CR>")
+vim.keymap.set("n", "<leader>x", ":bprevious | bdelete #<CR>")
+
+-- Terminal
+vim.keymap.set("n", "<leader>t", ":tabnew | terminal<CR>")
 
 -- Fuzzy finder
 vim.keymap.set("n", "<leader>ff", ":Files<CR>")
