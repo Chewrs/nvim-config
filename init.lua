@@ -159,6 +159,10 @@ vim.keymap.set("t", "jk", [[<C-\><C-n>]])
 -- Window navigation
 vim.keymap.set("n", "<leader>.", "<C-w>w")
 
+-- Scrolling
+vim.keymap.set("n", "J", "<C-d>zz")
+vim.keymap.set("n", "K", "<C-u>zz")
+
 -- File explorer
 vim.keymap.set("n", "<leader>'", ":NvimTreeToggle<CR><C-w>p")
 
