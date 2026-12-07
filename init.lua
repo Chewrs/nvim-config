@@ -69,25 +69,31 @@ require("lazy").setup({
 		end,
 	},
 	{
-		"mason-org/mason.nvim",
-		config = function()
-			require("mason").setup()
-		end,
-	},
-
-	{
-		"neovim/nvim-lspconfig",
-		config = function()
-			vim.lsp.enable("basedpyright")
-
-			vim.keymap.set("n", "gd", vim.lsp.buf.definition)
-			vim.keymap.set("n", "K", vim.lsp.buf.hover)
-			vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename)
-		end,
-	},
-	{
 		"github/copilot.vim",
 		event = "InsertEnter",
+	},
+	{
+    "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
+    build = ":TSUpdate",
+    config = function()
+        require("nvim-treesitter").install({
+            "c", "cpp", "python", "lua",
+            "bash", "fish", "rust", "go",
+            "javascript", "typescript",
+            "html", "css", "json", "yaml",
+            "toml", "dockerfile", "sql",
+            "markdown", "markdown_inline",
+            "vim", "vimdoc"
+        })
+
+        vim.api.nvim_create_autocmd("FileType", {
+            callback = function(args)
+                pcall(vim.treesitter.start, args.buf)
+            end,
+        })
+    end,
 	},
 })
 -- Syntax 
