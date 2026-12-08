@@ -41,6 +41,7 @@ Plugins and language parsers are installed automatically when Neovim starts.
 | fzf.vim | File and text search commands |
 | nvim-treesitter | Syntax highlighting |
 | copilot.vim | AI code completion |
+| gitsigns.nvim | Mark Git changes |
 
 ## ⌨️ Keybindings
 
@@ -57,6 +58,8 @@ Plugins and language parsers are installed automatically when Neovim starts.
 | `<leader> + q` | Quit all |
 | `<leader> + '` | Toggle file tree |
 | `<leader> + .` | Switch window |
+| `J` | Half-page down, centered |
+| `K` | Half-page up, centered |
 | `<leader> + ff` | Find files |
 | `<leader> + fg` | Search text in project |
 | `<leader> + h` | Previous buffer |
