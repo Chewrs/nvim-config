@@ -106,7 +106,7 @@ require("lazy").setup({
     -- AI completion
     {
         "github/copilot.vim",
-        event = "InsertEnter",
+		lazy = false,
     },
 
     -- Syntax highlighting
