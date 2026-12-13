@@ -99,7 +99,7 @@ nvm use 26
 Install the Tree-sitter CLI:
 
 ```bash
-npm install -g tree-sitter-cli
+npm install -g tree-sitter-cli --allow-scripts=tree-sitter-cli
 ```
 
 ### GitHub Copilot
