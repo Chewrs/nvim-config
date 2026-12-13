@@ -2,7 +2,7 @@
 
 A lightweight, keyboard-driven Neovim setup built for daily programming.
 
-The goal of this configuration is to stay minimal while providing essential features of a modern editor: project navigation, fuzzy finding, syntax highlighting, AI code completion, and terminal integration.
+The goal of this configuration is to stay minimal while providing essential features of a modern editor: project navigation, fuzzy finding, AI code completion, and terminal integration.
 
 ## ✨ Features
 
@@ -19,8 +19,6 @@ The goal of this configuration is to stay minimal while providing essential feat
 * Neovim 0.12+
 * Git
 * ripgrep
-* Tree-sitter CLI 0.26.1+
-* C compiler (GCC or Clang)
 * curl and tar
 * Node.js (for GitHub Copilot; tested with v26.14.0)
 
@@ -28,7 +26,7 @@ The goal of this configuration is to stay minimal while providing essential feat
 git clone https://github.com/Chewrs/nvim-config.git ~/.config/nvim
 nvim
 ```
-Plugins and language parsers are installed automatically when Neovim starts.
+Plugins are installed automatically when Neovim starts.
 
 ## 📦 Plugins
 
@@ -39,7 +37,6 @@ Plugins and language parsers are installed automatically when Neovim starts.
 | bufferline.nvim | Buffer tabs |
 | fzf | Fuzzy finder engine |
 | fzf.vim | File and text search commands |
-| nvim-treesitter | Syntax highlighting |
 | copilot.vim | AI code completion |
 | gitsigns.nvim | Mark Git changes |
 
@@ -75,14 +72,14 @@ Install the required system dependencies before launching Neovim.
 ### macOS
 
 ```bash
-brew install neovim git ripgrep tree-sitter-cli curl node
+brew install neovim git ripgrep curl node
 ```
 
 ### Ubuntu / Debian
 
 ```bash
 sudo apt update
-sudo apt install git ripgrep build-essential curl tar gzip ca-certificates
+sudo apt install git ripgrep curl tar gzip ca-certificates
 ```
 Install [NVM](https://github.com/nvm-sh/nvm):
 
@@ -95,11 +92,6 @@ Restart the terminal, then install Node.js:
 ```bash
 nvm install 26
 nvm use 26
-```
-Install the Tree-sitter CLI:
-
-```bash
-npm install -g tree-sitter-cli --allow-scripts=tree-sitter-cli
 ```
 
 ### GitHub Copilot

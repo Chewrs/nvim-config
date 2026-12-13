@@ -109,30 +109,6 @@ require("lazy").setup({
 		lazy = false,
     },
 
-    -- Syntax highlighting
-    {
-        "nvim-treesitter/nvim-treesitter",
-        branch = "main",
-        lazy = false,
-        build = ":TSUpdate",
-        config = function()
-            require("nvim-treesitter").install({
-                "c", "cpp", "python", "lua",
-                "bash", "fish", "rust", "go",
-                "javascript", "typescript",
-                "html", "css", "json", "yaml",
-                "toml", "dockerfile", "sql",
-                "markdown", "markdown_inline",
-                "vim", "vimdoc",
-            })
-
-            vim.api.nvim_create_autocmd("FileType", {
-                callback = function(args)
-                    pcall(vim.treesitter.start, args.buf)
-                end,
-            })
-        end,
-    },
 	{
 		"lewis6991/gitsigns.nvim",
 		opts = {},
