@@ -82,7 +82,7 @@ brew install neovim git ripgrep tree-sitter-cli curl node
 
 ```bash
 sudo apt update
-sudo apt install git ripgrep tree-sitter-cli build-essential curl tar gzip ca-certificates
+sudo apt install git ripgrep build-essential curl tar gzip ca-certificates
 ```
 Install [NVM](https://github.com/nvm-sh/nvm):
 
@@ -94,6 +94,12 @@ Restart the terminal, then install Node.js:
 
 ```bash
 nvm install 26
+nvm use 26
+```
+Install the Tree-sitter CLI:
+
+```bash
+npm install -g tree-sitter-cli
 ```
 
 ### GitHub Copilot
