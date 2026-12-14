@@ -33,7 +33,7 @@ vim.opt.signcolumn = "yes"
 
 -- Auto completion
 vim.opt.autocomplete = true
-vim.opt.completeopt = { "menuone", "popup", "fuzzy" }
+vim.opt.completeopt = { "menuone","noselect", "popup", "fuzzy" }
 
 
 -- ==================================================
@@ -106,6 +106,18 @@ require("lazy").setup({
         "junegunn/fzf.vim",
         dependencies = { "junegunn/fzf" },
     },
+
+	-- Language servers
+	{
+		"neovim/nvim-lspconfig",
+		config = function()
+			vim.opt.complete:append("o")
+
+			vim.lsp.enable({
+				"pyright",
+		})
+		end,
+	},
 
     -- AI completion
     {
