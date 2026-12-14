@@ -31,6 +31,10 @@ vim.opt.splitbelow = true
 vim.opt.scrolloff = 8
 vim.opt.signcolumn = "yes"
 
+-- Auto completion
+vim.opt.autocomplete = true
+vim.opt.completeopt = { "menuone", "popup", "fuzzy" }
+
 
 -- ==================================================
 -- 2. Clipboard
@@ -180,3 +184,13 @@ vim.keymap.set("n", "<leader>`", function()
     vim.cmd("tabprevious")
     vim.cmd("wincmd w")
 end)
+
+-- Auto Completion
+vim.keymap.set("i", "<Tab>", function()
+    if vim.fn.pumvisible() == 0 then
+        return "<Tab>"
+    end
+
+    return vim.fn.complete_info().selected == -1
+        and "<C-n><C-y>" or "<C-y>"
+end, { expr = true })
