@@ -9,6 +9,7 @@ The goal of this configuration is to stay minimal while providing essential feat
 * ⚡ Lightweight, keyboard-first workflow
 * 🔍 Project navigation and fuzzy search
 * 🎨 Syntax highlighting and AI completion
+* 🧠 Language support with built-in Neovim autocompletion
 * 🌐 SSH clipboard and integrated terminal
 
 
@@ -16,11 +17,14 @@ The goal of this configuration is to stay minimal while providing essential feat
 
 ### 🛠 Requirements
 
-* Neovim 0.12+
-* Git
-* ripgrep
-* curl and tar
-* Node.js (for GitHub Copilot; tested with v26.14.0)
+- Neovim 0.12+
+- Git
+- ripgrep
+- curl, tar and gzip
+- CA certificates
+- Node.js and npm (tested with Node.js v26.14.0)
+- Pyright
+
 
 ```bash
 git clone https://github.com/Chewrs/nvim-config.git ~/.config/nvim
@@ -37,6 +41,7 @@ Plugins are installed automatically when Neovim starts.
 | bufferline.nvim | Buffer tabs |
 | fzf | Fuzzy finder engine |
 | fzf.vim | File and text search commands |
+| nvim-lspconfig | language server configuration |
 | copilot.vim | AI code completion |
 | gitsigns.nvim | Mark Git changes |
 
@@ -64,6 +69,8 @@ Plugins are installed automatically when Neovim starts.
 | `<leader> + x` | Close current buffer |
 | `<leader> + t` | Open terminal in new tab |
 | `<leader> + d` | Delete without yanking |
+| `Tab` | Accept a completion when the menu is open (insert mode) |
+| `<leader> + Tab` | Accept a GitHub Copilot suggestion (insert mode) |
 
 ## 📝 Note: Platform-Specific Setup
 
@@ -92,6 +99,7 @@ Restart the terminal, then install Node.js:
 ```bash
 nvm install 26
 nvm use 26
+npm install -g pyright
 ```
 
 ### GitHub Copilot
@@ -101,4 +109,17 @@ Authenticate once inside Neovim:
 ```vim
 :Copilot setup
 ```
-All other plugins and configured language parsers are installed automatically on startup.
+### Language servers
+
+Pyright is enabled by default. Install the required packages using `npm install -g`, add the server names to `vim.lsp.enable()` in `init.lua`, and restart Neovim.
+
+| Language | npm packages | Server name |
+| :--- | :--- | :--- |
+| Python | `pyright` | `pyright` |
+| JavaScript / TypeScript | `typescript@6`, `typescript-language-server` | `ts_ls` |
+| Bash | `bash-language-server` | `bashls` |
+| HTML, CSS, JSON | `vscode-langservers-extracted` | `html`, `cssls`, `jsonls` |
+
+Run `:checkhealth vim.lsp` to verify your setup.
+
+See [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) for more language servers.
