@@ -105,10 +105,19 @@ require("lazy").setup({
 
     -- AI completion
     {
-        "github/copilot.vim",
+		"github/copilot.vim",
 		lazy = false,
-    },
+		init = function()
+			vim.g.copilot_no_tab_map = true
 
+			vim.keymap.set("i", "<leader><Tab>", 'copilot#Accept("")', {
+				expr = true,
+				silent = true,
+				replace_keycodes = false,
+			})
+		end,
+	},
+	-- Git signs
 	{
 		"lewis6991/gitsigns.nvim",
 		opts = {},
