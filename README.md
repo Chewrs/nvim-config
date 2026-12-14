@@ -70,7 +70,7 @@ Plugins are installed automatically when Neovim starts.
 | `<leader> + t` | Open terminal in new tab |
 | `<leader> + d` | Delete without yanking |
 | `Tab` | Accept a completion when the menu is open (insert mode) |
-| `<leader> + Tab` | Accept a GitHub Copilot suggestion (insert mode) |
+| `Ctrl + J` | Accept a GitHub Copilot suggestion (insert mode) |
 
 ## 📝 Note: Platform-Specific Setup
 
