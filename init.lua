@@ -138,6 +138,12 @@ require("lazy").setup({
 		"lewis6991/gitsigns.nvim",
 		opts = {},
 	},
+	
+	-- Disable LuaRocks (no plugins require it)
+	rocks = {
+		enable = false,
+	},
+
 })
 
 

@@ -1,10 +1,10 @@
 {
   "bufferline.nvim": { "branch": "main", "commit": "655133c3b4c3e5e05ec549b9f8cc2894ac6f51b3" },
   "copilot.vim": { "branch": "release", "commit": "a12fd5672110c8aa7e3c8419e28c96943ca179be" },
-  "fzf": { "branch": "master", "commit": "6307f4dd36e7dcc942df3e51749c198259a2c9c7" },
+  "fzf": { "branch": "master", "commit": "d6d20a38bdd8df3befc8a24fcdbf45b7b60083dd" },
   "fzf.vim": { "branch": "master", "commit": "fe5f1fd45418c1a4d905f44a59357008058cc789" },
-  "gitsigns.nvim": { "branch": "main", "commit": "18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48" },
+  "gitsigns.nvim": { "branch": "main", "commit": "af9d944f1975414b5642cc189fb80af65f04d547" },
   "lazy.nvim": { "branch": "main", "commit": "306a05526ada86a7b30af95c5cc81ffba93fef97" },
-  "nvim-lspconfig": { "branch": "master", "commit": "6b6f65de414c5e5962ce4f68e2a73bb4affcf334" },
-  "nvim-tree.lua": { "branch": "master", "commit": "3f6d6113c5669518371c38d344ae06891289c67b" }
+  "nvim-lspconfig": { "branch": "master", "commit": "6658acf2ccc5234cc779207df69e0c82abb6b5f4" },
+  "nvim-tree.lua": { "branch": "master", "commit": "017a2e40d926b3a7f6683400696d53a0fdd23a54" }
 }
